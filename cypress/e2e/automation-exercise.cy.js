@@ -11,6 +11,12 @@ describe('Automation Exercise E-commerce Test Suite', () => {
     cy.visit('/', { failOnStatusCode: false })
   })
 
+  
+  afterEach(function () {
+    const testTitle = this.currentTest.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+    cy.screenshot(testTitle);
+  })
+
   it('Test Case 1: Verify Homepage Loads Successfully', () => {
     cy.url().should('include', 'automationexercise.com')
     cy.get('body', { timeout: 10000 }).should('be.visible')
